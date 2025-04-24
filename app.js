@@ -89,14 +89,7 @@ app.use((req, res, next) => {
     next();
 });
 
-// app.get("/demouser",  async(req, res) => {
-//    let fakeUser = new User ({
-//     email: "student@gmail.com",
-//     username: "delta-anopp"
-//    });
-//    let registeredUser = await User.register(fakeUser, "helloworld");
-//    res.send(registeredUser);
-// });
+
 
 app.use("/listings", listingRouter);
 
@@ -105,15 +98,15 @@ app.use("/", userRouter);
 
 
 
-   app.all("*", (req, res) => {
+  app.all("*", (req, res) => {
    next(new ExpressError(404, "Page not found!"));
 });
 
 app.use((err, req, res, next) => {
     let {statusCode=500, message="Something went wong"} = err;
     res.status(statusCode).render("error.ejs", {message});
-   // res.status(statusCode).send(messsage);
-});    
+ 
+});   
  
 
 app.listen(8080, ()=>{
